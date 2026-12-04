@@ -20,7 +20,7 @@ What this work found that affects the other modules. Details are in the sections
 
 - **The videos are real camera footage of a pianist, not Synthesia-style animations.** There are no falling bars and no strike line, so the `strike_y` and `lane` parts of the team guide do not apply as written. The README still says "Synthesia-style" and should be corrected.
 - **Frame rate and size:** the video checked (`2024-02-14_19-10-09.mp4`) is 1920×1080 at **60 fps**. The other videos are not checked yet.
-- **Ground truth is already available.** Each video has the MIDI of the same performance in `data/reference/<video_id>.mid`. Its length matches the video (744.7 s vs 745.5 s), but the start offset has not been measured yet; `estimate_offset` measures it from detected notes. Every module can be evaluated against it without manual annotation (see [Evaluation](#evaluation)).
+- **Ground truth is already available.** Each video has the MIDI of the same performance in `data/reference/<video_id>.mid`. Its length matches the video (744.7 s vs 745.5 s). A manual check of `2024-02-14_19-10-09` found no offset or drift at the resolution of one second (see [Video–MIDI offset](#videomidi-offset)). A smaller offset will be measured by `estimate_offset` from detected notes. Every module can be evaluated against it without manual annotation (see [Evaluation](#evaluation)).
 - **The performances are polyphonic** (chords, two hands) from the first second, not monophonic as the MVP assumed.
 - **Shared file `pytest.ini`** (added on branch `Katia`) lets `python -m pytest` run from the repository root and import `src.…` modules. Your tests can rely on it.
 - **Branches:** this work is on branch `Katia`. The `develop` branch from the guide does not exist yet, so we need to decide where pull requests go.
@@ -198,7 +198,7 @@ At 60 fps one frame lasts about 17 ms, so 50 ms allows about three frames of err
 
 ### Video–MIDI offset
 
-The metrics assume that the video and the reference MIDI start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, which is consistent with a shared start but does not prove it. If they are offset, every onset is wrong by the same amount and F1 collapses, so the offset must be measured before results are reported:
+The metrics assume that the video and the reference MIDI start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, and a manual check (below) confirms agreement to within about one second. If they are offset, every onset is wrong by the same amount and F1 collapses, so the offset must be measured before results are reported:
 
 ```python
 from src.music_transcription import estimate_offset, shift_notes, evaluate_transcription
@@ -231,6 +231,8 @@ The simulated errors are random. A detector with systematic errors (e.g. always 
 | 6.684 s | large A chord (A4–A7) | first press of the recording |
 | 30.015 s | A2 + E3 | after 5 s of silence |
 | 722.681 s | A3 + A4 | after 2 s of silence, near the end |
+
+**Result for `2024-02-14_19-10-09` (checked by hand in VLC, which shows whole seconds):** the first chord appears just before 0:07, the presses after the silence at 0:30 and at 12:02, and the silences at 0:25–0:30 and around 12:00 are visible. The video and the MIDI therefore agree to within about one second at the start and near the end. There is no large offset and no visible drift over 12 minutes. A smaller offset cannot be excluded at this resolution; `estimate_offset` will measure it on real note events.
 
 ## Noise filtering
 
