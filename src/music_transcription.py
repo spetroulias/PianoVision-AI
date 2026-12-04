@@ -389,6 +389,89 @@ def _unmatched(event, reason):
 
 
 # ---------------------------------------------------------------------------
+# Optional noise filtering
+# ---------------------------------------------------------------------------
+
+def filter_notes(sequence, max_gap=None, min_duration=None):
+    """Return a copy of ``sequence`` with optional noise filters applied.
+
+    Filters run in this order, and each is skipped when its value is None:
+
+    1. ``max_gap``: notes of the same pitch separated by at most ``max_gap``
+       seconds (or overlapping) are merged into one note. This repairs a
+       press split in two by a brief detection dropout. In the PianoVAM
+       reference MIDI, under 1% of real repeated notes follow each other
+       within 50 ms.
+    2. ``min_duration``: notes shorter than ``min_duration`` seconds are
+       removed. Use with care: in PianoVAM about 16% of real notes last less
+       than 50 ms.
+
+    With frame-quantized times, choose thresholds halfway between frame
+    multiples (for example ``1.5 / fps``) to avoid floating-point ties.
+    The changes are listed in ``filtering`` so that no note disappears
+    silently. ``summary`` still describes the events before filtering.
+    """
+    for name, value in (("max_gap", max_gap), ("min_duration", min_duration)):
+        if value is not None and (not _is_number(value) or value < 0):
+            raise TranscriptionError(f"Invalid {name} {value!r}")
+
+    notes = [dict(n) for n in sequence["notes"]]
+    merged = []
+    removed_short = []
+
+    if max_gap is not None:
+        notes, merged = _merge_split_notes(notes, max_gap)
+
+    if min_duration is not None:
+        removed_short = [n["event_id"] for n in notes if n["duration"] < min_duration]
+        notes = [n for n in notes if n["duration"] >= min_duration]
+
+    notes.sort(key=lambda n: (n["start"], n["pitch"], n["end"], n["event_id"]))
+
+    result = dict(sequence)
+    result["notes"] = notes
+    result["filtering"] = {
+        "max_gap": max_gap,
+        "min_duration": min_duration,
+        "merged": merged,
+        "removed_short": removed_short,
+    }
+    return result
+
+
+def _merge_split_notes(notes, max_gap):
+    """Merge same-pitch notes separated by at most ``max_gap`` seconds."""
+    notes = sorted(notes, key=lambda n: (n["pitch"], n["start"], n["end"], n["event_id"]))
+    result = []
+    merged = []
+    current = None
+    absorbed = []
+
+    def close():
+        if current is not None:
+            current["duration"] = current["end"] - current["start"]
+            result.append(current)
+            if absorbed:
+                merged.append({"event_id": current["event_id"], "absorbed": list(absorbed)})
+
+    for note in notes:
+        if (
+            current is not None and note["pitch"] == current["pitch"]
+            and note["start"] - current["end"] <= max_gap
+        ):
+            current["end"] = max(current["end"], note["end"])
+            absorbed.append(note["event_id"])
+        else:
+            close()
+            current = note
+            absorbed = []
+    close()
+
+    merged.sort(key=lambda m: m["event_id"])
+    return result, merged
+
+
+# ---------------------------------------------------------------------------
 # Export
 # ---------------------------------------------------------------------------
 

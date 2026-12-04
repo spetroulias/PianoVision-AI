@@ -14,6 +14,7 @@ from src.music_transcription import (
     UNKNOWN_KEY_ID,
     TranscriptionError,
     evaluate_transcription,
+    filter_notes,
     load_reference_notes,
     pitch_to_name,
     save_sequence_json,
@@ -354,6 +355,86 @@ def test_inputs_are_not_modified(guide_keyboard, guide_events):
     transcribe_notes(guide_keyboard, guide_events)
     assert guide_keyboard == keyboard_before
     assert guide_events == events_before
+
+
+# ---------------------------------------------------------------------------
+# Noise filtering
+# ---------------------------------------------------------------------------
+
+def seq_note(event_id, pitch, start, end):
+    return {
+        "event_id": event_id, "key_id": f"p{pitch}", "pitch": pitch,
+        "note": pitch_to_name(pitch), "start": start, "end": end,
+        "duration": end - start,
+    }
+
+
+def test_filter_without_options_changes_nothing():
+    sequence = {"notes": [seq_note("a", 60, 0.0, 0.5)], "summary": {}}
+    result = filter_notes(sequence)
+    assert result["notes"] == sequence["notes"]
+    assert result["filtering"] == {
+        "max_gap": None, "min_duration": None, "merged": [], "removed_short": [],
+    }
+
+
+def test_merge_joins_split_note():
+    sequence = {"notes": [
+        seq_note("a", 60, 0.0, 0.3),
+        seq_note("b", 60, 0.33, 0.6),   # 30 ms dropout
+        seq_note("c", 62, 0.31, 0.5),   # other pitch: untouched
+    ]}
+    result = filter_notes(sequence, max_gap=0.05)
+
+    assert [(n["event_id"], n["start"], n["end"]) for n in result["notes"]] == [
+        ("a", 0.0, 0.6), ("c", 0.31, 0.5),
+    ]
+    assert result["notes"][0]["duration"] == pytest.approx(0.6)
+    assert result["filtering"]["merged"] == [{"event_id": "a", "absorbed": ["b"]}]
+
+
+def test_merge_chains_several_pieces_and_overlaps():
+    sequence = {"notes": [
+        seq_note("a", 60, 0.0, 0.2),
+        seq_note("b", 60, 0.22, 0.4),
+        seq_note("c", 60, 0.3, 0.7),    # overlaps b
+    ]}
+    result = filter_notes(sequence, max_gap=0.05)
+    assert [(n["start"], n["end"]) for n in result["notes"]] == [(0.0, 0.7)]
+    assert result["filtering"]["merged"] == [{"event_id": "a", "absorbed": ["b", "c"]}]
+
+
+def test_merge_keeps_repeated_notes_with_real_gap():
+    sequence = {"notes": [seq_note("a", 60, 0.0, 0.3), seq_note("b", 60, 0.4, 0.7)]}
+    result = filter_notes(sequence, max_gap=0.05)
+    assert [n["event_id"] for n in result["notes"]] == ["a", "b"]
+    assert result["filtering"]["merged"] == []
+
+
+def test_short_notes_removed_after_merging():
+    sequence = {"notes": [
+        seq_note("a", 60, 0.0, 0.02),
+        seq_note("b", 60, 0.04, 0.06),   # merged with a: 60 ms in total
+        seq_note("c", 64, 1.0, 1.02),    # stays 20 ms: removed
+    ]}
+    result = filter_notes(sequence, max_gap=0.03, min_duration=0.05)
+    assert [n["event_id"] for n in result["notes"]] == ["a"]
+    assert result["filtering"]["removed_short"] == ["c"]
+
+
+def test_filter_does_not_modify_input():
+    sequence = {"notes": [seq_note("a", 60, 0.0, 0.3), seq_note("b", 60, 0.31, 0.6)]}
+    before = copy.deepcopy(sequence)
+    filter_notes(sequence, max_gap=0.05, min_duration=0.1)
+    assert sequence == before
+
+
+@pytest.mark.parametrize("options", [
+    {"max_gap": -0.1}, {"min_duration": -1}, {"max_gap": "0.1"}, {"min_duration": float("nan")},
+])
+def test_filter_rejects_invalid_thresholds(options):
+    with pytest.raises(TranscriptionError):
+        filter_notes({"notes": []}, **options)
 
 
 # ---------------------------------------------------------------------------

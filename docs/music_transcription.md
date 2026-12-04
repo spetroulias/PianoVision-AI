@@ -1,6 +1,6 @@
 # Music transcription
 
-**Module:** `src/music_transcription.py` · **Owner:** Katerina · **Tests:** `tests/test_music_transcription.py`
+**Modules:** `src/music_transcription.py`, `src/noise_simulation.py` · **Owner:** Katerina · **Tests:** `tests/test_music_transcription.py`, `tests/test_noise_simulation.py`
 
 This module turns visual events into musical notes. It takes the keyboard map from keyboard detection and the note events from note detection, assigns each event to a piano key, and returns a sorted sequence of notes with MIDI pitch, start time and duration. Song recognition uses this sequence as its input.
 
@@ -161,13 +161,71 @@ Matching is one-to-one and greedy by onset difference. Offsets do not affect mat
 
 At 30 fps one frame lasts about 33 ms, so 50 ms allows roughly one frame of error. Use the `onset_tolerance` argument to evaluate at other tolerances.
 
-The video and the reference MIDI are assumed to start at the same time. This has not been verified yet on PianoVAM. If they are offset, the onset metrics will be wrong, and the offset should be measured before reporting results.
+The video and the reference MIDI are assumed to start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, which is consistent with a shared start but does not prove it. If they are offset, the onset metrics will be wrong, so the offset should be measured on real note events (e.g. the shift that maximizes F1) before reporting results.
+
+## Noise filtering
+
+`transcribe_notes` never removes or merges notes on its own. Detection from real footage will split presses and produce short false presses, so an optional filter is provided:
+
+```python
+from src.music_transcription import filter_notes
+
+filtered = filter_notes(sequence, max_gap=1.5 / fps)                       # merge only
+filtered = filter_notes(sequence, max_gap=2.5 / fps, min_duration=1.5 / fps)  # merge, then drop 1-frame notes
+```
+
+1. `max_gap`: notes of the **same pitch** separated by at most `max_gap` seconds, or overlapping, are merged. The merged note keeps the first piece's `event_id` and onset.
+2. `min_duration`: notes shorter than `min_duration` seconds are removed. This runs after merging, so pieces of a split press are joined before their length is checked.
+
+The result has a `filtering` entry listing the merged and removed `event_id`s. With frame-quantized times, set thresholds halfway between frame multiples (e.g. `1.5 / fps`) to avoid floating-point ties.
+
+### What the reference MIDI says about safe thresholds
+
+Statistics over the 20 PianoVAM reference files (72,073 notes):
+
+| Quantity | Value |
+|---|---|
+| Notes shorter than 50 ms / 100 ms | 16% / 40% |
+| Same-pitch repeats with a gap of at most 50 ms / 100 ms | 0.5% / 4% |
+
+Merging with a small gap is therefore safe: real repeated notes are rarely that close. Removing short notes is risky: many real notes are very short.
+
+### Simulated noise
+
+Until real note events exist, `src/noise_simulation.py` produces noisy transcriptions from the reference MIDI. It samples each note at frame times (a note shorter than a frame interval can vanish) and adds random errors: missed notes, notes split by a 1–2 frame dropout, onset shifts of whole frames, 1–2 frame false presses on neighbouring keys, and wrong neighbouring keys. The error model and its rates (`NOISE_LEVELS`) are **assumptions**, not measurements.
+
+```
+.\.venv\Scripts\python.exe -m src.noise_simulation --fps 30
+```
+
+F1 over all 20 files, onset tolerance two frame intervals (seed 0):
+
+| Noise | fps | none | merge ≤ 1 frame | merge ≤ 2 frames | merge ≤ 2 frames + drop 1-frame notes |
+|---|---|---|---|---|---|
+| frames only | 30 | 0.997 | 0.994 | 0.986 | 0.910 |
+| low | 30 | 0.913 | **0.918** | 0.914 | 0.853 |
+| medium | 30 | 0.771 | **0.778** | **0.778** | 0.733 |
+| high | 30 | 0.553 | 0.564 | **0.567** | 0.543 |
+| frames only | 60 | 0.999 | 0.997 | 0.996 | 0.992 |
+| low | 60 | 0.910 | 0.919 | 0.928 | **0.934** |
+| medium | 60 | 0.764 | 0.780 | 0.793 | **0.809** |
+| high | 60 | 0.541 | 0.560 | 0.575 | **0.600** |
+
+Findings, valid only under the simulated error model:
+
+- **Merging helps a little** (about +0.5 to +3 F1 points) and costs almost nothing.
+- **Dropping 1-frame notes depends on the frame rate.** At 30 fps a 1-frame note lasts 33 ms, and many real notes are that short, so dropping them loses about 6 F1 points. At 60 fps it gives the best result.
+- **Filtering cannot fix most errors.** Missed notes and onset shifts dominate the loss, and they must be reduced in note detection itself.
+
+The PianoVAM video checked so far (`2024-02-14_19-10-09.mp4`) is 1920×1080 at **60 fps**, so the 60 fps rows apply. The current recommendation is therefore `filter_notes(sequence, max_gap=2.5 / 60, min_duration=1.5 / 60)`, as long as note detection runs on every frame. If it skips frames, the effective frame rate is lower and dropping short notes may hurt. The thresholds should be chosen again on real note events, on validation videos only, once note detection produces output.
 
 ## Tests
 
 ```
-.\.venv\Scripts\python.exe -m pytest tests/test_music_transcription.py
+.\.venv\Scripts\python.exe -m pytest
 ```
+
+`tests/test_noise_simulation.py` covers the simulator: frame sampling, each error type, reproducibility with a fixed seed, and that more noise lowers F1.
 
 The tests use the fixtures in `tests/fixtures/`:
 
@@ -185,7 +243,7 @@ The fixtures are hand-built mock data. Passing tests show that the logic is corr
 ## Limitations and open points
 
 - **Input schemas are not final.** See the requests to note detection and keyboard detection above.
-- **No noise filtering.** Real-footage detection will produce very short false presses and notes split into pieces. Filtering (e.g. a minimum duration) should be a separate, optional step, tuned once real note events exist.
+- **Filter thresholds are not tuned on real data.** See "Noise filtering": the current recommendations come from simulated noise.
 - **No chord grouping.** Simultaneous notes are kept as separate notes, sorted by pitch. Grouping near-simultaneous onsets into chords is a possible extension.
 - **Perspective.** Key boxes are axis-aligned rectangles, while the keyboard in PianoVAM is slightly tilted. Points near key edges may be assigned to the wrong neighbour until keyboard detection corrects the perspective.
 - **No velocity.** MIDI export uses a constant velocity.
