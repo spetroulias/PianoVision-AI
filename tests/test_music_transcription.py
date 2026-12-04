@@ -13,6 +13,7 @@ from src.music_transcription import (
     PITCH_NOT_ON_KEYBOARD,
     UNKNOWN_KEY_ID,
     TranscriptionError,
+    estimate_offset,
     evaluate_transcription,
     filter_notes,
     group_chords,
@@ -20,8 +21,10 @@ from src.music_transcription import (
     pitch_to_name,
     save_sequence_json,
     save_sequence_midi,
+    shift_notes,
     transcribe_notes,
 )
+from src.noise_simulation import NOISE_LEVELS, simulate_detection
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -630,6 +633,93 @@ def test_evaluation_with_no_notes():
 def test_evaluation_rejects_negative_tolerance():
     with pytest.raises(TranscriptionError):
         evaluate_transcription(as_sequence([]), [], onset_tolerance=-0.1)
+
+
+# ---------------------------------------------------------------------------
+# Offset estimation
+# ---------------------------------------------------------------------------
+
+def melody(count=40, step=0.3):
+    """Non-periodic test melody: pitches and gaps vary from note to note."""
+    notes, t = [], 1.0
+    for i in range(count):
+        notes.append(note(48 + (i * 7) % 25, t, t + 0.2))
+        t += step + 0.05 * ((i * 5) % 4)
+    return notes
+
+
+def test_shift_notes():
+    shifted = shift_notes([note(60, 1.0, 1.5)], -0.25)
+    assert shifted == [note(60, 0.75, 1.25)]
+
+
+@pytest.mark.parametrize("true_offset", [0.0, 0.437, -0.8, 1.9])
+def test_estimate_offset_recovers_exact_shift(true_offset):
+    reference = melody()
+    video = as_sequence(shift_notes(reference, true_offset))
+    result = estimate_offset(video, reference)
+
+    assert result["offset"] == pytest.approx(true_offset, abs=1e-9)
+    assert result["f1_at_offset"] == 1.0
+    assert result["peak_count"] == len(reference)
+
+
+def test_estimate_offset_improves_f1():
+    reference = melody()
+    video = as_sequence(shift_notes(reference, 0.6))
+    result = estimate_offset(video, reference)
+    assert result["f1_at_zero"] < 0.2
+    assert result["f1_at_offset"] == 1.0
+    # This melody is not periodic: no competing peak at all.
+    assert result["peak_ratio"] is None
+    assert result["second_count"] == 0
+
+
+@pytest.mark.skipif(not any(REFERENCE_DIR.glob("*.mid")), reason="no reference MIDI")
+@pytest.mark.parametrize("true_offset", [-1.234, 0.5])
+def test_estimate_offset_on_noisy_simulated_video(true_offset):
+    fps = 60
+    path = sorted(REFERENCE_DIR.glob("*.mid"))[0]
+    reference = load_reference_notes(path, end=60)
+    video = simulate_detection(
+        shift_notes(reference, true_offset), fps=fps, seed=5, **NOISE_LEVELS["high"]
+    )
+    result = estimate_offset(video, reference)
+
+    # Frame sampling delays onsets by up to one frame.
+    assert abs(result["offset"] - true_offset) <= 1 / fps
+    assert result["f1_at_offset"] > result["f1_at_zero"]
+
+
+def test_estimate_offset_flags_periodic_music():
+    # The same note every 0.5 s: shifts of 0.5 s fit almost as well.
+    reference = [note(60, 1.0 + 0.5 * i, 1.2 + 0.5 * i) for i in range(20)]
+    video = as_sequence(shift_notes(reference, 0.1))
+    result = estimate_offset(video, reference)
+    assert result["offset"] == pytest.approx(0.1)
+    assert result["peak_ratio"] < 1.2
+
+
+def test_estimate_offset_beyond_search_range_is_not_found():
+    reference = melody()
+    video = as_sequence(shift_notes(reference, 5.0))
+    result = estimate_offset(video, reference, max_offset=2.0)
+    # The true offset is outside the search range, so it cannot be found.
+    assert result["offset"] is None or result["f1_at_offset"] < 0.5
+    assert estimate_offset(video, reference, max_offset=6.0)["offset"] == pytest.approx(5.0)
+
+
+def test_estimate_offset_without_common_pitches():
+    result = estimate_offset(as_sequence([note(70, 1.0, 1.5)]), [note(60, 1.0, 1.5)])
+    assert result["offset"] is None
+    assert result["pairs"] == 0
+    assert result["f1_at_offset"] is None
+
+
+@pytest.mark.parametrize("options", [{"max_offset": 0}, {"onset_tolerance": -1}, {"max_offset": "2"}])
+def test_estimate_offset_rejects_invalid_options(options):
+    with pytest.raises(TranscriptionError):
+        estimate_offset(as_sequence([]), [], **options)
 
 
 @pytest.mark.skipif(not any(REFERENCE_DIR.glob("*.mid")), reason="no reference MIDI")

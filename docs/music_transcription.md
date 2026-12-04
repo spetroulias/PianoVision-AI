@@ -20,7 +20,7 @@ What this work found that affects the other modules. Details are in the sections
 
 - **The videos are real camera footage of a pianist, not Synthesia-style animations.** There are no falling bars and no strike line, so the `strike_y` and `lane` parts of the team guide do not apply as written. The README still says "Synthesia-style" and should be corrected.
 - **Frame rate and size:** the video checked (`2024-02-14_19-10-09.mp4`) is 1920×1080 at **60 fps**. The other videos are not checked yet.
-- **Ground truth is already available.** Each video has the MIDI of the same performance in `data/reference/<video_id>.mid`. Its length matches the video (744.7 s vs 745.5 s), but the start offset has not been measured. Every module can be evaluated against it without manual annotation (see [Evaluation](#evaluation)).
+- **Ground truth is already available.** Each video has the MIDI of the same performance in `data/reference/<video_id>.mid`. Its length matches the video (744.7 s vs 745.5 s), but the start offset has not been measured yet; `estimate_offset` measures it from detected notes. Every module can be evaluated against it without manual annotation (see [Evaluation](#evaluation)).
 - **The performances are polyphonic** (chords, two hands) from the first second, not monophonic as the MVP assumed.
 - **Shared file `pytest.ini`** (added on branch `Katia`) lets `python -m pytest` run from the repository root and import `src.…` modules. Your tests can rely on it.
 - **Branches:** this work is on branch `Katia`. The `develop` branch from the guide does not exist yet, so we need to decide where pull requests go.
@@ -38,7 +38,7 @@ What this work found that affects the other modules. Details are in the sections
 - **Event rules:** a unique `event_id`, `start` and `end` in seconds from the video start, and `end: null` for a note still held when the video ends (see [Note events](#note-events)).
 - **Process every frame.** In the reference MIDI, 16% of notes last under 50 ms (3 frames at 60 fps) and 40% under 100 ms (6 frames). Skipping frames will lose many notes.
 - **You do not need to clean up split or very short presses yourself.** `filter_notes` merges same-key presses split by a gap of up to 2 frames and can drop 1-frame presses (see [Noise filtering](#noise-filtering)). Missed notes and onset shifts cannot be repaired afterwards, and in the simulation they cause most of the errors.
-- **Evaluating your events:** run them through `transcribe_notes` with Stamatis's keyboard map, then `evaluate_transcription` against the reference MIDI. This gives precision, recall and onset error per note.
+- **Evaluating your events:** run them through `transcribe_notes` with Stamatis's keyboard map, then `evaluate_transcription` against the reference MIDI. This gives precision, recall and onset error per note. Run `estimate_offset` first: if the video and the MIDI are offset, every onset looks wrong (see [Video–MIDI offset](#videomidi-offset)).
 
 ### Argyris (song recognition)
 
@@ -196,7 +196,41 @@ Matching is one-to-one and greedy by onset difference. Offsets do not affect mat
 
 At 60 fps one frame lasts about 17 ms, so 50 ms allows about three frames of error. The team guide suggests two frame intervals for note detection (33 ms at 60 fps). Use the `onset_tolerance` argument to evaluate at other tolerances.
 
-The video and the reference MIDI are assumed to start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, which is consistent with a shared start but does not prove it. If they are offset, the onset metrics will be wrong, so the offset should be measured on real note events (e.g. the shift that maximizes F1) before reporting results.
+### Video–MIDI offset
+
+The metrics assume that the video and the reference MIDI start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, which is consistent with a shared start but does not prove it. If they are offset, every onset is wrong by the same amount and F1 collapses, so the offset must be measured before results are reported:
+
+```python
+from src.music_transcription import estimate_offset, shift_notes, evaluate_transcription
+
+check = estimate_offset(sequence, reference, max_offset=2.0)
+# check["offset"]: video time minus MIDI time, in seconds
+metrics = evaluate_transcription(sequence, shift_notes(reference, check["offset"]))
+```
+
+**Method.** For every pair of a transcribed and a reference note with the same pitch whose onsets differ by at most `max_offset`, the difference is collected. Wrong pairs give scattered differences; the true offset makes many of them agree. The offset is the window of width `2 × onset_tolerance` holding the most differences, refined to their median. The precision is therefore not limited by a search step.
+
+**Reliability.** Repeated musical patterns can create a second peak. The result reports it as `second_offset` / `second_count`, together with `peak_ratio` (best count divided by second count; `None` if there is no second peak). A ratio close to 1 means the estimate cannot be trusted. `f1_at_zero` and `f1_at_offset` show how much the shift helps. `max_offset` must cover the real offset: an offset outside the range cannot be found.
+
+**Test on simulated data.** A random offset between −1.5 and +1.5 s was applied to simulated 60 fps detections of all 20 files, and the recommended filter was used:
+
+| Excerpt | Noise | Found within 1 frame | Median error | Lowest `peak_ratio` |
+|---|---|---|---|---|
+| whole recording | low / medium / high | 20/20 each | 8 ms | 3.6 / 3.6 / 3.9 |
+| first 60 s | low / medium / high | 20/20 each | 8 ms | 3.2 / 3.3 / 3.0 |
+| first 20 s | low / medium / high | 20/20 each | 8 ms | 2.6 / 2.4 / 2.6 |
+
+The 8 ms median error is half a frame. A camera sees a press only in the next frame, so detected onsets are on average half a frame late. This latency belongs to the detector and is included in the measured offset, so it does not need a separate correction.
+
+The simulated errors are random. A detector with systematic errors (e.g. always two frames late on black keys) would shift the estimate by that bias. Results on real note events should be checked with `peak_ratio`, and against the manual check below for at least one video.
+
+**Manual check without note events.** In a video player with frame stepping, note the video time of these presses in `2024-02-14_19-10-09.mp4` and compare them with the MIDI times. The same difference at all three points means a constant offset. A difference that grows towards the end means drift, which a single offset cannot correct.
+
+| MIDI time | Notes | Landmark |
+|---|---|---|
+| 6.684 s | large A chord (A4–A7) | first press of the recording |
+| 30.015 s | A2 + E3 | after 5 s of silence |
+| 722.681 s | A3 + A4 | after 2 s of silence, near the end |
 
 ## Noise filtering
 

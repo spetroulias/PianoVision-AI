@@ -642,6 +642,93 @@ def evaluate_transcription(sequence, reference_notes, onset_tolerance=0.05):
     }
 
 
+def shift_notes(notes, offset):
+    """Return copies of ``notes`` with ``start`` and ``end`` moved by ``offset`` s."""
+    return [dict(n, start=n["start"] + offset, end=n["end"] + offset) for n in notes]
+
+
+def estimate_offset(sequence, reference_notes, max_offset=2.0, onset_tolerance=0.05):
+    """Estimate the time offset between a transcription and its reference.
+
+    ``offset`` is video time minus reference time: the reference matches the
+    transcription best after ``shift_notes(reference_notes, offset)``.
+
+    For every pair of an estimated and a reference note with the same pitch
+    whose onsets differ by at most ``max_offset``, the difference is
+    collected. A true offset makes many differences agree, so the offset is
+    the window of width ``2 * onset_tolerance`` holding the most differences,
+    refined to their median. Repeated musical patterns can create other
+    peaks, so the best peak at least ``2 * onset_tolerance`` away is also
+    reported: when ``peak_ratio`` (best / second count) is close to 1, the
+    estimate is unreliable. It is None when there is no second peak.
+
+    Returns ``offset`` (None if no same-pitch pair exists), the peak counts,
+    and F1 at offset 0 and at the estimated offset.
+    """
+    for name, value in (("max_offset", max_offset), ("onset_tolerance", onset_tolerance)):
+        if not _is_number(value) or value <= 0:
+            raise TranscriptionError(f"Invalid {name} {value!r}")
+
+    estimated = sequence["notes"]
+    ref_by_pitch = {}
+    for ref in reference_notes:
+        ref_by_pitch.setdefault(ref["pitch"], []).append(ref["start"])
+    for starts in ref_by_pitch.values():
+        starts.sort()
+
+    diffs = []
+    for est in estimated:
+        starts = ref_by_pitch.get(est["pitch"], [])
+        first = bisect.bisect_left(starts, est["start"] - max_offset)
+        last = bisect.bisect_right(starts, est["start"] + max_offset)
+        diffs.extend(est["start"] - s for s in starts[first:last])
+    diffs.sort()
+
+    result = {
+        "offset": None,
+        "max_offset": max_offset,
+        "onset_tolerance": onset_tolerance,
+        "pairs": len(diffs),
+        "peak_count": 0,
+        "second_offset": None,
+        "second_count": 0,
+        "peak_ratio": None,
+        "f1_at_zero": evaluate_transcription(sequence, reference_notes, onset_tolerance)["f1"],
+        "f1_at_offset": None,
+    }
+    if not diffs:
+        return result
+
+    # Count the differences in each window [d_i, d_i + width] (two pointers).
+    width = 2 * onset_tolerance
+    windows = []  # (count, center)
+    end = 0
+    for i, start in enumerate(diffs):
+        while end < len(diffs) and diffs[end] <= start + width:
+            end += 1
+        windows.append((end - i, start + onset_tolerance))
+
+    best_count, best_center = max(windows, key=lambda w: (w[0], -abs(w[1])))
+    inside = [d for d in diffs if abs(d - best_center) <= onset_tolerance]
+    offset = inside[len(inside) // 2] if len(inside) % 2 else (
+        (inside[len(inside) // 2 - 1] + inside[len(inside) // 2]) / 2
+    )
+
+    others = [w for w in windows if abs(w[1] - best_center) > width]
+    if others:
+        second_count, second_center = max(others, key=lambda w: (w[0], -abs(w[1])))
+        result["second_offset"] = second_center
+        result["second_count"] = second_count
+        result["peak_ratio"] = best_count / second_count
+    # Without a second peak, peak_ratio stays None (no competing offset).
+    result["offset"] = offset
+    result["peak_count"] = best_count
+    result["f1_at_offset"] = evaluate_transcription(
+        sequence, shift_notes(reference_notes, offset), onset_tolerance
+    )["f1"]
+    return result
+
+
 def _match_onsets(estimated, reference, tolerance, same_pitch):
     """Greedy one-to-one matching of notes by onset difference."""
     # Only reference notes inside the onset window can match; find them by
