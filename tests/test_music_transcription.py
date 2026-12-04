@@ -15,6 +15,7 @@ from src.music_transcription import (
     TranscriptionError,
     evaluate_transcription,
     filter_notes,
+    group_chords,
     load_reference_notes,
     pitch_to_name,
     save_sequence_json,
@@ -435,6 +436,97 @@ def test_filter_does_not_modify_input():
 def test_filter_rejects_invalid_thresholds(options):
     with pytest.raises(TranscriptionError):
         filter_notes({"notes": []}, **options)
+
+
+# ---------------------------------------------------------------------------
+# Chord grouping
+# ---------------------------------------------------------------------------
+
+def chord_summary(sequence):
+    return [(c["chord_id"], c["note_names"], c["event_ids"]) for c in sequence["chords"]]
+
+
+def test_chords_group_near_simultaneous_onsets():
+    sequence = {"notes": [
+        seq_note("a", 60, 0.0, 0.5),
+        seq_note("b", 64, 0.01, 0.4),
+        seq_note("c", 67, 0.03, 0.6),
+        seq_note("d", 72, 0.5, 0.7),
+    ]}
+    result = group_chords(sequence, onset_window=0.05)
+
+    assert chord_summary(result) == [
+        ("c0001", ["C4", "E4", "G4"], ["a", "b", "c"]),
+        ("c0002", ["C5"], ["d"]),
+    ]
+    first = result["chords"][0]
+    assert (first["start"], first["end"], first["size"]) == (0.0, 0.6, 3)
+    assert result["chord_onset_window"] == 0.05
+    assert result["notes"] == sequence["notes"]
+
+
+def test_chord_window_is_anchored_on_first_onset():
+    # Each onset is 30 ms after the previous one: without anchoring,
+    # the whole run would chain into a single group.
+    sequence = {"notes": [seq_note(str(i), 60 + i, i * 0.03, 1.0) for i in range(4)]}
+    result = group_chords(sequence, onset_window=0.05)
+    assert [c["event_ids"] for c in result["chords"]] == [["0", "1"], ["2", "3"]]
+
+
+def test_chord_window_boundary_is_inclusive_for_frame_times():
+    fps = 60
+    sequence = {"notes": [seq_note("a", 60, 10 / fps, 1.0), seq_note("b", 64, 13 / fps, 1.0)]}
+    assert len(group_chords(sequence, onset_window=3 / fps)["chords"]) == 1
+    assert len(group_chords(sequence, onset_window=2.5 / fps)["chords"]) == 2
+
+
+def test_chords_with_zero_window_group_only_identical_onsets():
+    sequence = {"notes": [
+        seq_note("a", 60, 1.0, 1.5), seq_note("b", 55, 1.0, 1.5), seq_note("c", 64, 1.001, 1.5),
+    ]}
+    result = group_chords(sequence, onset_window=0)
+    assert chord_summary(result) == [
+        ("c0001", ["G3", "C4"], ["b", "a"]),
+        ("c0002", ["E4"], ["c"]),
+    ]
+
+
+def test_chord_pitches_are_distinct():
+    # Two unmerged pieces of the same press end up in one group.
+    sequence = {"notes": [seq_note("a", 60, 0.0, 0.1), seq_note("b", 60, 0.02, 0.2)]}
+    chord = group_chords(sequence)["chords"][0]
+    assert chord["pitches"] == [60]
+    assert chord["event_ids"] == ["a", "b"]
+    assert chord["size"] == 1
+
+
+def test_chords_of_empty_sequence():
+    assert group_chords({"notes": []})["chords"] == []
+
+
+def test_group_chords_does_not_modify_input():
+    sequence = {"notes": [seq_note("b", 64, 0.01, 0.4), seq_note("a", 60, 0.0, 0.5)]}
+    before = copy.deepcopy(sequence)
+    group_chords(sequence)
+    assert sequence == before
+
+
+@pytest.mark.parametrize("window", [-0.01, "0.05", None, float("inf")])
+def test_group_chords_rejects_invalid_window(window):
+    with pytest.raises(TranscriptionError):
+        group_chords({"notes": []}, onset_window=window)
+
+
+def test_full_pipeline_with_filter_and_chords(guide_keyboard, guide_events):
+    events = events_with(
+        guide_events,
+        event("e1", start=0.0, end=0.3, x=110),
+        event("e2", start=0.32, end=0.5, x=110),   # split press of e1
+        event("e3", start=0.01, end=0.5, x=150),
+    )
+    sequence = group_chords(filter_notes(transcribe_notes(guide_keyboard, events), max_gap=0.05))
+    assert chord_summary(sequence) == [("c0001", ["C4", "D4"], ["e1", "e3"])]
+    assert sequence["notes"][0]["end"] == 0.5
 
 
 # ---------------------------------------------------------------------------

@@ -12,6 +12,41 @@ note_detection      ──► note_events  ──┘
 
 The module does no image processing. It never guesses: if an event cannot be assigned to exactly one key, it is reported with a reason and is not used as a note.
 
+## Notes for the team
+
+What this work found that affects the other modules. Details are in the sections linked below.
+
+### Everyone
+
+- **The videos are real camera footage of a pianist, not Synthesia-style animations.** There are no falling bars and no strike line, so the `strike_y` and `lane` parts of the team guide do not apply as written. The README still says "Synthesia-style" and should be corrected.
+- **Frame rate and size:** the video checked (`2024-02-14_19-10-09.mp4`) is 1920×1080 at **60 fps**. The other videos are not checked yet.
+- **Ground truth is already available.** Each video has the MIDI of the same performance in `data/reference/<video_id>.mid`. Its length matches the video (744.7 s vs 745.5 s), but the start offset has not been measured. Every module can be evaluated against it without manual annotation (see [Evaluation](#evaluation)).
+- **The performances are polyphonic** (chords, two hands) from the first second, not monophonic as the MVP assumed.
+- **Shared file `pytest.ini`** (added on branch `Katia`) lets `python -m pytest` run from the repository root and import `src.…` modules. Your tests can rely on it.
+- **Branches:** this work is on branch `Katia`. The `develop` branch from the guide does not exist yet, so we need to decide where pull requests go.
+
+### Stamatis (keyboard detection)
+
+- Nothing has to change: the current `keyboard_map` format is accepted as is (see [Keyboard map](#keyboard-map)).
+- **Black and white key boxes overlap horizontally.** An event with only an `x` coordinate near a black key is then `ambiguous`. Either note detection sends `y` as well, or the keyboard map adds a non-overlapping `lane: [x_min, x_max]` per key.
+- **Perspective:** the keyboard is slightly tilted (e.g. `Point_LT` y = 355, `Point_RT` y = 345), but boxes are axis-aligned. Correcting the perspective would make assignments near key edges more reliable.
+- **Possible evaluation:** the keyboard corners `Point_LT/RT/RB/LB` in `data/metadata.json` are manual reference positions. They can measure the accuracy of `locate_keyboard`.
+
+### Nikos (note detection)
+
+- **Please choose how an event names its key:** `key_id`, `pitch` or coordinates. If coordinates, send `y` as well as `x` (see [Matching policy](#matching-policy)).
+- **Event rules:** a unique `event_id`, `start` and `end` in seconds from the video start, and `end: null` for a note still held when the video ends (see [Note events](#note-events)).
+- **Process every frame.** In the reference MIDI, 16% of notes last under 50 ms (3 frames at 60 fps) and 40% under 100 ms (6 frames). Skipping frames will lose many notes.
+- **You do not need to clean up split or very short presses yourself.** `filter_notes` merges same-key presses split by a gap of up to 2 frames and can drop 1-frame presses (see [Noise filtering](#noise-filtering)). Missed notes and onset shifts cannot be repaired afterwards, and in the simulation they cause most of the errors.
+- **Evaluating your events:** run them through `transcribe_notes` with Stamatis's keyboard map, then `evaluate_transcription` against the reference MIDI. This gives precision, recall and onset error per note.
+
+### Argyris (song recognition)
+
+- **Input:** the guide's fields (`event_id`, `pitch`, `note`, `start`, `duration`) are all present; the rest can be ignored (see [Output](#output-musical_sequence)). Times are absolute seconds; tempo normalization is not done here.
+- **The PianoVAM reference MIDI files are full polyphonic performances**, from 22 seconds to 19 minutes long and with up to 11,243 notes per file. They are not monophonic melodies, as the guide assumed. Matching an excerpt must handle chords and be fast enough for long references.
+- **Expect noisy input.** Missed notes, extra notes, notes on a neighbouring key (±1–2 semitones) and onset shifts of a few frames are all likely. If you compare chords, use partial overlap rather than an identical pitch set (see [Chord grouping](#chord-grouping)).
+- **Test data for your module:** `simulate_detection()` in `src/noise_simulation.py` turns any reference MIDI into a noisy `musical_sequence` at several noise levels (see [Simulated noise](#simulated-noise)). Excerpts of it can serve as queries to test robustness before real video output exists.
+
 ## Usage
 
 ```python
@@ -130,7 +165,7 @@ Unmatched events are kept in the output with their original fields and the reaso
 - `unmatched_events` are sorted by `start`, then `event_id`.
 - `summary.total_events` counts events after duplicate removal.
 
-> **For song recognition (Argyris):** the fields from the team guide (`event_id`, `pitch`, `note`, `start`, `duration`) are all present. `key_id`, `end`, `removed_duplicates` and `summary` are additions you can ignore. Notes can overlap in time, because real performances are polyphonic.
+> **For song recognition (Argyris):** the fields from the team guide (`event_id`, `pitch`, `note`, `start`, `duration`) are all present. `key_id`, `end`, `removed_duplicates` and `summary` are additions you can ignore. Notes can overlap in time, because real performances are polyphonic. Optional `filtering` and `chords` entries are added by `filter_notes` and `group_chords` (see below).
 
 ### MIDI export
 
@@ -159,7 +194,7 @@ Matching is one-to-one and greedy by onset difference. Offsets do not affect mat
 | `pitch_accuracy` | Notes are paired by onset only, preferring same-pitch pairs; the fraction of pairs with the correct pitch |
 | `unmatched_event_rate` | Copied from the sequence's `summary`: events that could not be assigned to a key |
 
-At 30 fps one frame lasts about 33 ms, so 50 ms allows roughly one frame of error. Use the `onset_tolerance` argument to evaluate at other tolerances.
+At 60 fps one frame lasts about 17 ms, so 50 ms allows about three frames of error. The team guide suggests two frame intervals for note detection (33 ms at 60 fps). Use the `onset_tolerance` argument to evaluate at other tolerances.
 
 The video and the reference MIDI are assumed to start at the same time. For `2024-02-14_19-10-09`, the video lasts 745.5 s and the MIDI ends at 744.7 s, which is consistent with a shared start but does not prove it. If they are offset, the onset metrics will be wrong, so the offset should be measured on real note events (e.g. the shift that maximizes F1) before reporting results.
 
@@ -219,6 +254,56 @@ Findings, valid only under the simulated error model:
 
 The PianoVAM video checked so far (`2024-02-14_19-10-09.mp4`) is 1920×1080 at **60 fps**, so the 60 fps rows apply. The current recommendation is therefore `filter_notes(sequence, max_gap=2.5 / 60, min_duration=1.5 / 60)`, as long as note detection runs on every frame. If it skips frames, the effective frame rate is lower and dropping short notes may hurt. The thresholds should be chosen again on real note events, on validation videos only, once note detection produces output.
 
+## Chord grouping
+
+The PianoVAM performances are polyphonic, so notes that start together can be grouped into chords:
+
+```python
+from src.music_transcription import group_chords
+
+sequence = group_chords(filtered, onset_window=0.05)
+```
+
+Notes are taken in time order. A note joins the current group if its onset is at most `onset_window` seconds after the group's **first** onset; otherwise it starts a new group. Anchoring on the first onset prevents a fast run of single notes from chaining into one long group. Every note belongs to exactly one group, and a single note is a group of size 1. `notes` is kept, and the groups are added as `chords`:
+
+```json
+"chords": [
+  {"chord_id": "c0001", "start": 0.0, "end": 0.6, "pitches": [60, 64, 67],
+   "note_names": ["C4", "E4", "G4"], "event_ids": ["e01", "e02", "e03"], "size": 3},
+  {"chord_id": "c0002", "start": 0.5, "end": 0.7, "pitches": [72],
+   "note_names": ["C5"], "event_ids": ["e04"], "size": 1}
+],
+"chord_onset_window": 0.05
+```
+
+`pitches` lists distinct pitches in ascending order. `size` is the number of distinct pitches.
+
+### Choice of the 50 ms window
+
+Gaps between consecutive onsets in the reference MIDI (72,053 gaps):
+
+| Gap | Share | Interpretation |
+|---|---|---|
+| under 30 ms | 39% | notes of one chord: pianists never press them exactly together |
+| 30–80 ms | 12% | few: the boundary falls here |
+| over 80 ms | 49% | successive notes |
+
+50 ms (3 frames at 60 fps) lies in the gap and leaves room for one frame of detection jitter.
+
+### Robustness under simulated noise
+
+A reference chord (2 or more notes) counts as recovered if a group with **exactly the same pitch set** starts within two frames of it. The test used 60 fps and the recommended filter:
+
+| Noise | 20 ms | 35 ms | **50 ms** | 65 ms | 80 ms |
+|---|---|---|---|---|---|
+| frames only | 82% | 88% | **89%** | 89% | 90% |
+| low | 52% | 63% | **66%** | 65% | 66% |
+| medium | 28% | 39% | **44%** | 43% | 45% |
+
+Windows above 50 ms bring no clear gain. Exact chords are fragile: one missed or extra note out of four makes the chord different.
+
+> **For song recognition (Argyris):** if you compare chords, do not require an identical pitch set. A partial-overlap score (e.g. the share of common pitches) will tolerate detection errors far better. Comparing the individual notes in `notes` remains possible; `chords` is an additional view.
+
 ## Tests
 
 ```
@@ -244,6 +329,6 @@ The fixtures are hand-built mock data. Passing tests show that the logic is corr
 
 - **Input schemas are not final.** See the requests to note detection and keyboard detection above.
 - **Filter thresholds are not tuned on real data.** See "Noise filtering": the current recommendations come from simulated noise.
-- **No chord grouping.** Simultaneous notes are kept as separate notes, sorted by pitch. Grouping near-simultaneous onsets into chords is a possible extension.
+- **Chord grouping is time-based only.** A rolled (arpeggiated) chord wider than the window is split into several groups, and two hands starting different chords together are merged into one.
 - **Perspective.** Key boxes are axis-aligned rectangles, while the keyboard in PianoVAM is slightly tilted. Points near key edges may be assigned to the wrong neighbour until keyboard detection corrects the perspective.
 - **No velocity.** MIDI export uses a constant velocity.

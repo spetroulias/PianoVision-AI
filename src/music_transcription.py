@@ -439,6 +439,64 @@ def filter_notes(sequence, max_gap=None, min_duration=None):
     return result
 
 
+def group_chords(sequence, onset_window=0.05):
+    """Return a copy of ``sequence`` with notes grouped by near-equal onset.
+
+    Notes are taken in time order. A note joins the current group if its
+    onset is at most ``onset_window`` seconds after the group's **first**
+    onset; otherwise it starts a new group. Anchoring on the first onset
+    keeps a fast run of single notes from chaining into one long group.
+
+    Every note belongs to exactly one group; a single note is a group of
+    size 1. ``notes`` keeps the order of ``transcribe_notes`` and the groups
+    are added as ``chords``:
+
+    * ``chord_id``: ``"c0001"``, ``"c0002"``, ... in time order;
+    * ``start``: first onset; ``end``: latest end of its notes;
+    * ``pitches`` / ``note_names``: distinct pitches, ascending;
+    * ``event_ids``: the grouped notes, in the order of ``notes``;
+    * ``size``: number of distinct pitches.
+
+    The 50 ms default comes from the PianoVAM reference MIDI: gaps between
+    consecutive onsets are mostly below 30 ms (notes of one chord) or above
+    80 ms (successive notes), with few in between.
+    """
+    if not _is_number(onset_window) or onset_window < 0:
+        raise TranscriptionError(f"Invalid onset_window {onset_window!r}")
+
+    notes = sorted(
+        sequence["notes"],
+        key=lambda n: (n["start"], n["pitch"], n["end"], n["event_id"]),
+    )
+
+    groups = []
+    for note in notes:
+        # The small epsilon keeps frame-quantized onsets on the boundary inside.
+        if groups and note["start"] - groups[-1][0]["start"] <= onset_window + 1e-9:
+            groups[-1].append(note)
+        else:
+            groups.append([note])
+
+    chords = []
+    for index, members in enumerate(groups, start=1):
+        pitches = sorted({n["pitch"] for n in members})
+        chords.append({
+            "chord_id": f"c{index:04d}",
+            "start": members[0]["start"],
+            "end": max(n["end"] for n in members),
+            "pitches": pitches,
+            "note_names": [pitch_to_name(p) for p in pitches],
+            "event_ids": [n["event_id"] for n in members],
+            "size": len(pitches),
+        })
+
+    result = dict(sequence)
+    result["notes"] = notes
+    result["chords"] = chords
+    result["chord_onset_window"] = onset_window
+    return result
+
+
 def _merge_split_notes(notes, max_gap):
     """Merge same-pitch notes separated by at most ``max_gap`` seconds."""
     notes = sorted(notes, key=lambda n: (n["pitch"], n["start"], n["end"], n["event_id"]))
