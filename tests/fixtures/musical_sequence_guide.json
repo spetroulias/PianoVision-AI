@@ -1,0 +1,16 @@
+{
+    "schema_version": 1,
+    "video_id": "demo_01",
+    "notes": [
+        {"event_id": "e01", "key_id": "k01", "pitch": 60, "note": "C4", "start": 0.5, "end": 1.0, "duration": 0.5},
+        {"event_id": "e02", "key_id": "k03", "pitch": 62, "note": "D4", "start": 1.0, "end": 1.5, "duration": 0.5}
+    ],
+    "unmatched_events": [],
+    "removed_duplicates": [],
+    "summary": {
+        "total_events": 2,
+        "matched": 2,
+        "unmatched": 0,
+        "unmatched_rate": 0.0
+    }
+}

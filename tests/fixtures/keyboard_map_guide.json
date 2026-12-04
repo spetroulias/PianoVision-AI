@@ -1,0 +1,12 @@
+{
+    "schema_version": 1,
+    "video_id": "demo_01",
+    "frame_width": 1280,
+    "frame_height": 720,
+    "strike_y": 550,
+    "keys": [
+        {"key_id": "k01", "bbox": [100, 550, 140, 720], "lane": [100, 120], "pitch": 60},
+        {"key_id": "k02", "bbox": [120, 550, 140, 650], "lane": [120, 140], "pitch": 61},
+        {"key_id": "k03", "bbox": [140, 550, 180, 720], "lane": [140, 180], "pitch": 62}
+    ]
+}

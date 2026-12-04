@@ -1,0 +1,21 @@
+{
+    "recording_id": "mock_real_01",
+    "annotation_type": "automatic",
+    "frame_index": 600,
+    "coordinate_system": "original_frame",
+    "image_width": 200,
+    "image_height": 100,
+    "keyboard_bounds": [10, 40, 60, 60],
+    "keys": [
+        {"pitch": 60, "note": "C4", "type": "white", "bbox": [10, 79, 20, 21],
+         "polygon": [[10, 79], [30, 79], [30, 100], [10, 100]]},
+        {"pitch": 61, "note": "C#4", "type": "black", "bbox": [24, 40, 12, 39],
+         "polygon": [[24, 40], [36, 40], [36, 79], [24, 79]]},
+        {"pitch": 62, "note": "D4", "type": "white", "bbox": [30, 79, 20, 21],
+         "polygon": [[30, 79], [50, 79], [50, 100], [30, 100]]},
+        {"pitch": 63, "note": "D#4", "type": "black", "bbox": [44, 40, 12, 39],
+         "polygon": [[44, 40], [56, 40], [56, 79], [44, 79]]},
+        {"pitch": 64, "note": "E4", "type": "white", "bbox": [50, 79, 20, 21],
+         "polygon": [[50, 79], [70, 79], [70, 100], [50, 100]]}
+    ]
+}

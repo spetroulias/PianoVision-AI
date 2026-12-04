@@ -1,0 +1,11 @@
+{
+    "schema_version": 1,
+    "video_id": "demo_01",
+    "frame_width": 1280,
+    "frame_height": 720,
+    "strike_y": 550,
+    "events": [
+        {"event_id": "e01", "x": 110, "start": 0.5, "end": 1.0},
+        {"event_id": "e02", "x": 160, "start": 1.0, "end": 1.5}
+    ]
+}
