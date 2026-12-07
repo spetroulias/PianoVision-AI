@@ -5,6 +5,10 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .idea/
-data/videos/*.mp4
+Data/videos/*.mp4
+Data/demo/*.mp4
+Data/runs/
 outputs/*
 !outputs/.gitkeep
+
+Data/sheet_music/2024-02-17_21-37-57_ravel_concerto_g.pdf
