@@ -1,0 +1,4 @@
+[
+  {"recording_id":"2024-09-04_17-07-59","page":1,"staff":0,"scope":"entire first treble staff, manually read from the G-major RSB arrangement","pitch":[67,67,71,71,74,74,71,72,72,69,69,66,66,62,67,67,71,71],"quarters":[1,1,1,1,1,1,2,1,1,1,1,1,1,2,1,1,1,1],"complete_staff":true},
+  {"recording_id":"2024-09-04_22-13-22","page":1,"staff":0,"scope":"first 14 treble notes, ending before the ornament and local sharp","pitch":[64,69,71,72,72,74,76,77,71,72,74,81,79,77],"quarters":[1,0.5,0.5,1,1,0.5,0.5,2,0.5,0.5,0.5,0.5,0.5,0.5],"complete_staff":false}
+]

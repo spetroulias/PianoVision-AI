@@ -1,0 +1,2340 @@
+{
+  "pdf": "2024-09-04_17-07-59_haydn_surprise_symphony.pdf",
+  "timing_mode": "ordinal_not_seconds",
+  "clefs": [
+    "treble",
+    "bass"
+  ],
+  "key_signature": {
+    "F": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "deskew_degrees": 0.0,
+      "staves": [
+        {
+          "lines": [
+            735.0,
+            751.5,
+            768.0,
+            785.0,
+            801.5
+          ],
+          "spacing": 16.5,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              735
+            ],
+            [
+              751,
+              752
+            ],
+            [
+              768
+            ],
+            [
+              785
+            ],
+            [
+              801,
+              802
+            ]
+          ]
+        },
+        {
+          "lines": [
+            981.5,
+            998.0,
+            1015.0,
+            1031.5,
+            1048.0
+          ],
+          "spacing": 16.5,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              981,
+              982
+            ],
+            [
+              998
+            ],
+            [
+              1015
+            ],
+            [
+              1031,
+              1032
+            ],
+            [
+              1048
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1494.5,
+            1511.5,
+            1528.0,
+            1544.5,
+            1561.5
+          ],
+          "spacing": 16.75,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              1494,
+              1495
+            ],
+            [
+              1511,
+              1512
+            ],
+            [
+              1528
+            ],
+            [
+              1544,
+              1545
+            ],
+            [
+              1561,
+              1562
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1741.5,
+            1758.0,
+            1774.5,
+            1791.5,
+            1808.0
+          ],
+          "spacing": 16.5,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              1741,
+              1742
+            ],
+            [
+              1758
+            ],
+            [
+              1774,
+              1775
+            ],
+            [
+              1791,
+              1792
+            ],
+            [
+              1808
+            ]
+          ]
+        },
+        {
+          "lines": [
+            2196.0,
+            2213.0,
+            2229.5,
+            2246.0,
+            2263.0
+          ],
+          "spacing": 16.75,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              2196
+            ],
+            [
+              2213
+            ],
+            [
+              2229,
+              2230
+            ],
+            [
+              2246
+            ],
+            [
+              2263
+            ]
+          ]
+        },
+        {
+          "lines": [
+            2433.0,
+            2449.5,
+            2466.0,
+            2483.0,
+            2499.5
+          ],
+          "spacing": 16.5,
+          "left": 125,
+          "right": 1890,
+          "bands": [
+            [
+              2433
+            ],
+            [
+              2449,
+              2450
+            ],
+            [
+              2466
+            ],
+            [
+              2483
+            ],
+            [
+              2499,
+              2500
+            ]
+          ]
+        }
+      ],
+      "heads": [
+        {
+          "x": 282.0,
+          "y": 785.0,
+          "step": 2,
+          "pitch": 67,
+          "kind": "filled",
+          "score": 0.9182900190353394,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 361.0,
+          "y": 785.0,
+          "step": 2,
+          "pitch": 67,
+          "kind": "filled",
+          "score": 0.9182900190353394,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 440.0,
+          "y": 768.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 519.0,
+          "y": 768.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 621.0,
+          "y": 751.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.8966824412345886,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 701.0,
+          "y": 751.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.8989691734313965,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 780.0,
+          "y": 768.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "hollow",
+          "score": 0.7528179287910461,
+          "staff": 0,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 931.0,
+          "y": 761.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.9318321347236633,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1010.0,
+          "y": 761.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.9318321347236633,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1090.0,
+          "y": 776.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9223448038101196,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1169.0,
+          "y": 776.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9175742864608765,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1271.0,
+          "y": 792.0,
+          "step": 1,
+          "pitch": 66,
+          "kind": "filled",
+          "score": 0.912946879863739,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1351.0,
+          "y": 792.0,
+          "step": 1,
+          "pitch": 66,
+          "kind": "filled",
+          "score": 0.9152937531471252,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1431.0,
+          "y": 811.0,
+          "step": -1,
+          "pitch": 62,
+          "kind": "hollow",
+          "score": 0.7550463676452637,
+          "staff": 0,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1583.0,
+          "y": 785.0,
+          "step": 2,
+          "pitch": 67,
+          "kind": "filled",
+          "score": 0.9110333323478699,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1662.0,
+          "y": 785.0,
+          "step": 2,
+          "pitch": 67,
+          "kind": "filled",
+          "score": 0.9110336303710938,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1741.0,
+          "y": 768.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1820.0,
+          "y": 768.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 0,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 281.0,
+          "y": 991.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7450460195541382,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 282.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7488763928413391,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 439.0,
+          "y": 991.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7450461387634277,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 440.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7488763928413391,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 620.0,
+          "y": 991.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7451671957969666,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 621.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7471233010292053,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 780.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "hollow",
+          "score": 0.596409022808075,
+          "staff": 1,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 931.0,
+          "y": 965.0,
+          "step": 10,
+          "pitch": 60,
+          "kind": "filled",
+          "score": 0.6908396482467651,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 932.0,
+          "y": 948.0,
+          "step": 12,
+          "pitch": 64,
+          "kind": "filled",
+          "score": 0.6886338591575623,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1089.0,
+          "y": 965.0,
+          "step": 10,
+          "pitch": 60,
+          "kind": "filled",
+          "score": 0.6908396482467651,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1090.0,
+          "y": 948.0,
+          "step": 12,
+          "pitch": 64,
+          "kind": "filled",
+          "score": 0.6886339783668518,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1270.0,
+          "y": 957.0,
+          "step": 11,
+          "pitch": 62,
+          "kind": "filled",
+          "score": 0.8211434483528137,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1431.0,
+          "y": 957.0,
+          "step": 11,
+          "pitch": 62,
+          "kind": "hollow",
+          "score": 0.6494916081428528,
+          "staff": 1,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1582.0,
+          "y": 991.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7496649622917175,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1583.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7506337761878967,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1740.0,
+          "y": 991.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7496649622917175,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1741.0,
+          "y": 973.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7506335973739624,
+          "staff": 1,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 245.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9083360433578491,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 306.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9083359241485596,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 367.0,
+          "y": 1528.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "hollow",
+          "score": 0.7366262078285217,
+          "staff": 2,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 487.0,
+          "y": 1485.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9262776374816895,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 554.0,
+          "y": 1485.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.928502082824707,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 621.0,
+          "y": 1521.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.8068497776985168,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 688.0,
+          "y": 1521.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.9356541633605957,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 779.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "hollow",
+          "score": 0.7496740221977234,
+          "staff": 2,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 896.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9021459817886353,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1036.0,
+          "y": 1521.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "hollow",
+          "score": 0.7100140452384949,
+          "staff": 2,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1159.0,
+          "y": 1528.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "hollow",
+          "score": 0.7410708069801331,
+          "staff": 2,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1315.0,
+          "y": 1535.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9167242646217346,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1382.0,
+          "y": 1535.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9126585125923157,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1450.0,
+          "y": 1535.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9167242646217346,
+          "staff": 2,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1492.0,
+          "y": 1528.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9136306643486023,
+          "staff": 2,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1533.0,
+          "y": 1521.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.9336366057395935,
+          "staff": 2,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1577.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9083360433578491,
+          "staff": 2,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1651.0,
+          "y": 1503.0,
+          "step": 7,
+          "pitch": 76,
+          "kind": "filled",
+          "score": 0.9161795973777771,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1712.0,
+          "y": 1511.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9083360433578491,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1773.0,
+          "y": 1521.0,
+          "step": 5,
+          "pitch": 72,
+          "kind": "filled",
+          "score": 0.9271019101142883,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1836.0,
+          "y": 1528.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9095364212989807,
+          "staff": 2,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 245.0,
+          "y": 1750.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7403458952903748,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 246.0,
+          "y": 1733.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7453746795654297,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 367.0,
+          "y": 1733.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "hollow",
+          "score": 0.5948541760444641,
+          "staff": 3,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 488.0,
+          "y": 1733.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.9106874465942383,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 488.0,
+          "y": 1765.0,
+          "step": 5,
+          "pitch": 52,
+          "kind": "filled",
+          "score": 0.9034250378608704,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 622.0,
+          "y": 1741.0,
+          "step": 8,
+          "pitch": 57,
+          "kind": "filled",
+          "score": 0.8989689946174622,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 779.0,
+          "y": 1717.0,
+          "step": 11,
+          "pitch": 62,
+          "kind": "filled",
+          "score": 0.8173124194145203,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 897.0,
+          "y": 1775.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.8994117379188538,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1037.0,
+          "y": 1741.0,
+          "step": 8,
+          "pitch": 57,
+          "kind": "filled",
+          "score": 0.8921340107917786,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1099.0,
+          "y": 1775.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1159.0,
+          "y": 1751.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.9271474480628967,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1222.0,
+          "y": 1775.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.9062033891677856,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1315.0,
+          "y": 1775.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.7144014835357666,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1316.0,
+          "y": 1758.0,
+          "step": 6,
+          "pitch": 54,
+          "kind": "filled",
+          "score": 0.7046576738357544,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1382.0,
+          "y": 1775.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.7143159508705139,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1383.0,
+          "y": 1758.0,
+          "step": 6,
+          "pitch": 54,
+          "kind": "filled",
+          "score": 0.7162955403327942,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1652.0,
+          "y": 1725.0,
+          "step": 10,
+          "pitch": 60,
+          "kind": "filled",
+          "score": 0.8639208674430847,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1713.0,
+          "y": 1733.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.9131273031234741,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1775.0,
+          "y": 1741.0,
+          "step": 8,
+          "pitch": 57,
+          "kind": "filled",
+          "score": 0.8989691734313965,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1836.0,
+          "y": 1751.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.9246945977210999,
+          "staff": 3,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 244.0,
+          "y": 2239.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.940423309803009,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 326.0,
+          "y": 2239.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9295095205307007,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 409.0,
+          "y": 2239.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.9404231309890747,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 544.0,
+          "y": 2239.0,
+          "step": 3,
+          "pitch": 69,
+          "kind": "filled",
+          "score": 0.8138517141342163,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "up",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 629.0,
+          "y": 2229.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9083360433578491,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 703.0,
+          "y": 2229.0,
+          "step": 4,
+          "pitch": 71,
+          "kind": "filled",
+          "score": 0.9083360433578491,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 776.0,
+          "y": 2213.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9140392541885376,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 849.0,
+          "y": 2213.0,
+          "step": 6,
+          "pitch": 74,
+          "kind": "filled",
+          "score": 0.9079452753067017,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 954.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9030018448829651,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1027.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9091200828552246,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1101.0,
+          "y": 2171.0,
+          "step": 11,
+          "pitch": 83,
+          "kind": "hollow",
+          "score": 0.6725931167602539,
+          "staff": 4,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1101.0,
+          "y": 2246.0,
+          "step": 2,
+          "pitch": 67,
+          "kind": "hollow",
+          "score": 0.7442718148231506,
+          "staff": 4,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1251.0,
+          "y": 2179.0,
+          "step": 10,
+          "pitch": 81,
+          "kind": "filled",
+          "score": 0.8571574091911316,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1329.0,
+          "y": 2179.0,
+          "step": 10,
+          "pitch": 81,
+          "kind": "filled",
+          "score": 0.8590077757835388,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1406.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9030018448829651,
+          "staff": 4,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1455.0,
+          "y": 2196.0,
+          "step": 8,
+          "pitch": 78,
+          "kind": "filled",
+          "score": 0.9095364212989807,
+          "staff": 4,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1503.0,
+          "y": 2204.0,
+          "step": 7,
+          "pitch": 76,
+          "kind": "filled",
+          "score": 0.933847963809967,
+          "staff": 4,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1552.0,
+          "y": 2196.0,
+          "step": 8,
+          "pitch": 78,
+          "kind": "filled",
+          "score": 0.9095364212989807,
+          "staff": 4,
+          "duration_quarters_estimate": 0.5,
+          "stem_direction": "down",
+          "beam_count_estimate": 1
+        },
+        {
+          "x": 1632.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9091199636459351,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1696.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "filled",
+          "score": 0.9091198444366455,
+          "staff": 4,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1760.0,
+          "y": 2188.0,
+          "step": 9,
+          "pitch": 79,
+          "kind": "hollow",
+          "score": 0.7366262078285217,
+          "staff": 4,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 245.0,
+          "y": 2466.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.7144014835357666,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 246.0,
+          "y": 2449.0,
+          "step": 6,
+          "pitch": 54,
+          "kind": "filled",
+          "score": 0.6962114572525024,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 327.0,
+          "y": 2466.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.7143159508705139,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 328.0,
+          "y": 2449.0,
+          "step": 6,
+          "pitch": 54,
+          "kind": "filled",
+          "score": 0.7079124450683594,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 410.0,
+          "y": 2466.0,
+          "step": 4,
+          "pitch": 50,
+          "kind": "filled",
+          "score": 0.7096286416053772,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 411.0,
+          "y": 2449.0,
+          "step": 6,
+          "pitch": 54,
+          "kind": "filled",
+          "score": 0.6962116956710815,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 629.0,
+          "y": 2440.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7230335474014282,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 630.0,
+          "y": 2424.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7275082468986511,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 776.0,
+          "y": 2440.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7228211164474487,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 777.0,
+          "y": 2424.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7157561779022217,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 954.0,
+          "y": 2424.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.6846795082092285,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1251.0,
+          "y": 2416.0,
+          "step": 10,
+          "pitch": 60,
+          "kind": "filled",
+          "score": 0.6799095273017883,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1252.0,
+          "y": 2399.0,
+          "step": 12,
+          "pitch": 64,
+          "kind": "filled",
+          "score": 0.6747693419456482,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1329.0,
+          "y": 2417.0,
+          "step": 10,
+          "pitch": 60,
+          "kind": "filled",
+          "score": 0.6976656913757324,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1330.0,
+          "y": 2399.0,
+          "step": 12,
+          "pitch": 64,
+          "kind": "filled",
+          "score": 0.698509156703949,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1406.0,
+          "y": 2409.0,
+          "step": 11,
+          "pitch": 62,
+          "kind": "hollow",
+          "score": 0.654658317565918,
+          "staff": 5,
+          "duration_quarters_estimate": 2.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1632.0,
+          "y": 2440.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7230335474014282,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1633.0,
+          "y": 2424.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7275083661079407,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1696.0,
+          "y": 2440.0,
+          "step": 7,
+          "pitch": 55,
+          "kind": "filled",
+          "score": 0.7197153568267822,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        },
+        {
+          "x": 1697.0,
+          "y": 2424.0,
+          "step": 9,
+          "pitch": 59,
+          "kind": "filled",
+          "score": 0.7241308689117432,
+          "staff": 5,
+          "duration_quarters_estimate": 1.0,
+          "stem_direction": "down",
+          "beam_count_estimate": 0
+        }
+      ],
+      "visual_groups": 61,
+      "warning": null
+    }
+  ],
+  "groups": [
+    {
+      "pitches": [
+        55,
+        59,
+        67
+      ],
+      "page": 1,
+      "x": 281.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        67
+      ],
+      "page": 1,
+      "x": 361.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        71
+      ],
+      "page": 1,
+      "x": 439.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        71
+      ],
+      "page": 1,
+      "x": 519.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        74
+      ],
+      "page": 1,
+      "x": 620.6666666666666,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        74
+      ],
+      "page": 1,
+      "x": 701.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        59,
+        71
+      ],
+      "page": 1,
+      "x": 780.0,
+      "duration_quarters_estimates": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "pitches": [
+        60,
+        64,
+        72
+      ],
+      "page": 1,
+      "x": 931.3333333333334,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        72
+      ],
+      "page": 1,
+      "x": 1010.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        60,
+        64,
+        69
+      ],
+      "page": 1,
+      "x": 1089.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        69
+      ],
+      "page": 1,
+      "x": 1169.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        62,
+        66
+      ],
+      "page": 1,
+      "x": 1270.5,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        66
+      ],
+      "page": 1,
+      "x": 1351.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        62
+      ],
+      "page": 1,
+      "x": 1431.0,
+      "duration_quarters_estimates": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        67
+      ],
+      "page": 1,
+      "x": 1582.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        67
+      ],
+      "page": 1,
+      "x": 1662.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        71
+      ],
+      "page": 1,
+      "x": 1740.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        71
+      ],
+      "page": 1,
+      "x": 1820.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        74
+      ],
+      "page": 1,
+      "x": 245.33333333333334,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        74
+      ],
+      "page": 1,
+      "x": 306.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        59,
+        71
+      ],
+      "page": 1,
+      "x": 367.0,
+      "duration_quarters_estimates": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "pitches": [
+        52,
+        59,
+        79
+      ],
+      "page": 1,
+      "x": 487.6666666666667,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        79
+      ],
+      "page": 1,
+      "x": 554.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        57,
+        72
+      ],
+      "page": 1,
+      "x": 621.5,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        72
+      ],
+      "page": 1,
+      "x": 688.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        62,
+        74
+      ],
+      "page": 1,
+      "x": 779.0,
+      "duration_quarters_estimates": [
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        74
+      ],
+      "page": 1,
+      "x": 896.5,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        57,
+        72
+      ],
+      "page": 1,
+      "x": 1036.5,
+      "duration_quarters_estimates": [
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50
+      ],
+      "page": 1,
+      "x": 1099.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        71
+      ],
+      "page": 1,
+      "x": 1159.0,
+      "duration_quarters_estimates": [
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50
+      ],
+      "page": 1,
+      "x": 1222.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        54,
+        69
+      ],
+      "page": 1,
+      "x": 1315.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        54,
+        69
+      ],
+      "page": 1,
+      "x": 1382.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        69
+      ],
+      "page": 1,
+      "x": 1450.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        71
+      ],
+      "page": 1,
+      "x": 1492.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        72
+      ],
+      "page": 1,
+      "x": 1533.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        74
+      ],
+      "page": 1,
+      "x": 1577.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        60,
+        76
+      ],
+      "page": 1,
+      "x": 1651.5,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        59,
+        74
+      ],
+      "page": 1,
+      "x": 1712.5,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        57,
+        72
+      ],
+      "page": 1,
+      "x": 1774.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        71
+      ],
+      "page": 1,
+      "x": 1836.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        54,
+        69
+      ],
+      "page": 1,
+      "x": 245.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        54,
+        69
+      ],
+      "page": 1,
+      "x": 327.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        50,
+        54,
+        69
+      ],
+      "page": 1,
+      "x": 410.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        69
+      ],
+      "page": 1,
+      "x": 544.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        71
+      ],
+      "page": 1,
+      "x": 629.3333333333334,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        71
+      ],
+      "page": 1,
+      "x": 703.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        74
+      ],
+      "page": 1,
+      "x": 776.3333333333334,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        74
+      ],
+      "page": 1,
+      "x": 849.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        59,
+        79
+      ],
+      "page": 1,
+      "x": 954.0,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        79
+      ],
+      "page": 1,
+      "x": 1027.0,
+      "duration_quarters_estimates": [
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        67,
+        83
+      ],
+      "page": 1,
+      "x": 1101.0,
+      "duration_quarters_estimates": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "pitches": [
+        60,
+        64,
+        81
+      ],
+      "page": 1,
+      "x": 1251.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        60,
+        64,
+        81
+      ],
+      "page": 1,
+      "x": 1329.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        62,
+        79
+      ],
+      "page": 1,
+      "x": 1406.0,
+      "duration_quarters_estimates": [
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "pitches": [
+        78
+      ],
+      "page": 1,
+      "x": 1455.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        76
+      ],
+      "page": 1,
+      "x": 1503.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        78
+      ],
+      "page": 1,
+      "x": 1552.0,
+      "duration_quarters_estimates": [
+        0.5
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        79
+      ],
+      "page": 1,
+      "x": 1632.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        55,
+        59,
+        79
+      ],
+      "page": 1,
+      "x": 1696.3333333333333,
+      "duration_quarters_estimates": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pitches": [
+        79
+      ],
+      "page": 1,
+      "x": 1760.0,
+      "duration_quarters_estimates": [
+        2.0
+      ]
+    }
+  ],
+  "note_count": 116,
+  "onset_groups": 61
+}
