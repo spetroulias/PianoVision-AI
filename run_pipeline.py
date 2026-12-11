@@ -403,10 +403,10 @@ def run_video(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "recording_id", help="Dataset recording ID or path to an MP4 video"
+        "recording_id", nargs="?", help="Dataset recording ID or MP4 path (default: bundled Sonatine demo)"
     )
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--start", type=float, default=0)
+    parser.add_argument("--start", type=float, help="Start in seconds (demo: 15, supplied input: 0)")
     parser.add_argument("--duration", type=float, default=15)
     parser.add_argument("--samples", type=int, default=120)
     parser.add_argument("--workers", type=int, default=3)
@@ -414,6 +414,10 @@ def main():
     parser.add_argument("--hybrid", action="store_true")
     parser.add_argument("--evaluate", action="store_true")
     args = parser.parse_args()
+    if args.start is None:
+        args.start = 15 if args.recording_id is None else 0
+    if args.recording_id is None:
+        args.recording_id = str(ROOT / "Data/demo/Sonatine_Op36.mp4")
     video_path = Path(args.recording_id)
     if video_path.suffix.lower() == ".mp4":
         if not video_path.is_file():

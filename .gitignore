@@ -7,6 +7,7 @@ __pycache__/
 .idea/
 Data/videos/*.mp4
 Data/demo/*.mp4
+!Data/demo/Sonatine_Op36.mp4
 Data/runs/
 outputs/*
 !outputs/.gitkeep

@@ -2,6 +2,19 @@
 #The following text is AI generated.
 Identify music being played on a piano using video frames, without using the audio.
 
+## Run the demo
+
+Open a terminal in the folder containing `run_pipeline.py`, using your Python environment on a desktop with a display. Install the dependencies once, then launch the demo:
+
+```bash
+python -m pip install -r requirements.txt
+python run_pipeline.py
+```
+
+The demo uses seconds 15–30 of the bundled Clementi video and compares the detected notes with the included 20-recording MIDI library. Click the OpenCV window and press a key to advance past the keyboard map, transcription, and final prediction. Results are saved in `Data/runs/Sonatine_Op36/`. The demo video is the PianoVAM recording `2024-09-04_22-06-40`; see the dataset credit below.
+
+To use another video, run `python run_pipeline.py "path/to/video.mp4"`. An explicit video or dataset recording ID starts at zero seconds by default. Use `--start` and `--duration` to select an excerpt.
+
 ## Team and responsibilities
 
 | Team member | Module | Task |
@@ -21,45 +34,16 @@ Identify music being played on a piano using video frames, without using the aud
 - `run_pipeline.py`: connects the four modules.
 - `batch_pipeline.py`: evaluates all 20 dataset recordings.
 
-## How to run
+## Reproduce the full evaluation
 
-Run the following commands from the project directory.
-
-1. Install the dependencies:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-2. If the dataset is missing, download it:
-
-   ```bash
-   python Data/download_dataset.py
-   ```
-
-3. If the MIDI library is missing, build it:
-
-   ```bash
-   python -m Module_4_Polyzos.cli build
-   ```
-
-4. Run a 15-second excerpt of Sonatine Op. 36 through the complete visual pipeline:
-
-   ```bash
-   python run_pipeline.py Data/demo/Sonatine_Op36.mp4 --start 15 --duration 15
-   ```
-
-   If the named demo video is missing, copy `Data/videos/2024-09-04_22-06-40.mp4` to `Data/demo/Sonatine_Op36.mp4`, or pass the original video path directly. You can also pass the path to another MP4 file. The four stages are shown in OpenCV windows and the terminal. The final screen displays the predicted song and top three matches. Press `q` during the video to stop the excerpt early. Results are saved in `Data/runs/<video filename>` unless an output folder is specified.
-
-   The keyboard map, transcription and final prediction remain visible until you press a key while the OpenCV window is active.
-
-   For a known dataset recording ID, use `--evaluate` to compare against the reference MIDI after recognition, and `--hybrid` to include the six available visual-score references in a separate ranking. Other recording IDs are listed in `Data/dataset_config.json`.
-
-## Evaluation
+Download the dataset videos and evaluate all 20 recordings:
 
 ```bash
+python Data/download_dataset.py
 python batch_pipeline.py --refresh-geometry --output Data/runs/evaluation
 ```
+
+To regenerate the included MIDI library from the reference files, run `python -m Module_4_Polyzos.cli build`. For one known recording ID, `--evaluate` compares the result with its reference MIDI and `--hybrid` also ranks the six visual-score references.
 
 Each run saves the keyboard map, background image, detected note events, transcription, standardized note-event CSV and ranked results. DTW is the selected recognition method; the other rankings are retained for comparison. The batch run also saves `summary.json` with the aggregate results.
 
