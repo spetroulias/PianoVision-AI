@@ -1,0 +1,93 @@
+[
+  {
+    "recording_id": "2024-09-04_17-02-04",
+    "title": "Home, Sweet Home",
+    "composer": "Bishop",
+    "pdf": "2024-09-04_17-02-04_bishop_home_sweet_home.pdf",
+    "first_page": 1,
+    "last_page": 1,
+    "key_signature": {
+      "B": -1,
+      "E": -1,
+      "A": -1
+    },
+    "arrangement": "Different key and accompaniment; candidate only",
+    "file": "2024-09-04_17-02-04/report.json",
+    "note_count": 195,
+    "onset_groups": 55,
+    "timing_mode": "ordinal_not_seconds"
+  },
+  {
+    "recording_id": "2024-09-04_17-07-59",
+    "title": "Surprise Symphony",
+    "composer": "Haydn",
+    "pdf": "2024-09-04_17-07-59_haydn_surprise_symphony.pdf",
+    "first_page": 1,
+    "last_page": 1,
+    "key_signature": {
+      "F": 1
+    },
+    "arrangement": "RSB Andante theme arrangement, G major; recorded version in C",
+    "file": "2024-09-04_17-07-59/report.json",
+    "note_count": 116,
+    "onset_groups": 61,
+    "timing_mode": "ordinal_not_seconds"
+  },
+  {
+    "recording_id": "2024-09-04_22-00-35",
+    "title": "Gymnopedie No.1",
+    "composer": "Satie",
+    "pdf": "2024-09-04_22-00-35_satie_gymnopedie_1.pdf",
+    "first_page": 1,
+    "last_page": 1,
+    "key_signature": {
+      "F": 1,
+      "C": 1
+    },
+    "file": "2024-09-04_22-00-35/report.json",
+    "note_count": 96,
+    "onset_groups": 70,
+    "timing_mode": "ordinal_not_seconds"
+  },
+  {
+    "recording_id": "2024-09-04_22-13-22",
+    "title": "Waltz in A minor, B.150",
+    "composer": "Chopin",
+    "pdf": "2024-09-04_22-13-22_chopin_waltz_b150.pdf",
+    "first_page": 1,
+    "last_page": 1,
+    "key_signature": {},
+    "file": "2024-09-04_22-13-22/report.json",
+    "note_count": 138,
+    "onset_groups": 74,
+    "timing_mode": "ordinal_not_seconds"
+  },
+  {
+    "recording_id": "2024-09-04_21-44-42",
+    "title": "Fur Elise",
+    "composer": "Beethoven",
+    "pdf": "2024-09-04_21-44-42_beethoven_fur_elise.pdf",
+    "first_page": 1,
+    "last_page": 1,
+    "key_signature": {},
+    "limitation": "Local accidentals not yet recognized",
+    "file": "2024-09-04_21-44-42/report.json",
+    "note_count": 211,
+    "onset_groups": 170,
+    "timing_mode": "ordinal_not_seconds"
+  },
+  {
+    "recording_id": "2024-09-04_22-06-40",
+    "title": "Sonatina Op.36",
+    "composer": "Clementi",
+    "pdf": "2024-09-04_22-06-40_clementi_sonatinas_op36.pdf",
+    "first_page": 2,
+    "last_page": 2,
+    "key_signature": {},
+    "arrangement": "Sonatina I opening; compare to recorded performance",
+    "file": "2024-09-04_22-06-40/report.json",
+    "note_count": 304,
+    "onset_groups": 216,
+    "timing_mode": "ordinal_not_seconds"
+  }
+]

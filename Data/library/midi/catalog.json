@@ -1,0 +1,282 @@
+[
+  {
+    "recording_id": "2024-02-14_19-10-09",
+    "title": "Piano Concerto",
+    "composer": "E. Grieg",
+    "split": "train",
+    "file": "2024-02-14_19-10-09.csv",
+    "note_count": 6935,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-14_19-44-26",
+    "title": "Concert Etude No.6",
+    "composer": "N. Kapustin",
+    "split": "train",
+    "file": "2024-02-14_19-44-26.csv",
+    "note_count": 5281,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-15_15-13-10",
+    "title": "Fantasie Op.17",
+    "composer": "R. Schumann",
+    "split": "train",
+    "file": "2024-02-15_15-13-10.csv",
+    "note_count": 7376,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-15_21-18-14",
+    "title": "Piano Sonata No.23 Mvt.1",
+    "composer": "L. Beethoven",
+    "split": "train",
+    "file": "2024-02-15_21-18-14.csv",
+    "note_count": 8106,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-15_21-40-43",
+    "title": "Clair de lune",
+    "composer": "C. Debussy",
+    "split": "train",
+    "file": "2024-02-15_21-40-43.csv",
+    "note_count": 4982,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-16_14-41-07",
+    "title": "Piano Concerto No.5",
+    "composer": "L. Beethoven",
+    "split": "train",
+    "file": "2024-02-16_14-41-07.csv",
+    "note_count": 11243,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-17_00-12-50",
+    "title": "Piano Concerto",
+    "composer": "R. Schumann",
+    "split": "train",
+    "file": "2024-02-17_00-12-50.csv",
+    "note_count": 8781,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-02-17_21-37-57",
+    "title": "Piano Concerto in G Major",
+    "composer": "M. Ravel",
+    "split": "train",
+    "file": "2024-02-17_21-37-57.csv",
+    "note_count": 42,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-03-27_11-49-04",
+    "title": "Piano Sonata No.2",
+    "composer": "N. Kapustin",
+    "split": "train",
+    "file": "2024-03-27_11-49-04.csv",
+    "note_count": 1028,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-04-08_23-42-45",
+    "title": "Over The Rainbow",
+    "composer": "Harold Arlen (arr. Rupert Austin)",
+    "split": "train",
+    "file": "2024-04-08_23-42-45.csv",
+    "note_count": 1335,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_17-02-04",
+    "title": "Home, Sweet Home",
+    "composer": "Henry Bishop",
+    "split": "ext-train",
+    "file": "2024-09-04_17-02-04.csv",
+    "note_count": 75,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_17-07-59",
+    "title": "Surprise Symphony",
+    "composer": "J. Haydn",
+    "split": "ext-train",
+    "file": "2024-09-04_17-07-59.csv",
+    "note_count": 99,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_17-12-33",
+    "title": "Jeux D'eau",
+    "composer": "M. Ravel",
+    "split": "ext-train",
+    "file": "2024-09-04_17-12-33.csv",
+    "note_count": 4479,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_19-09-38",
+    "title": "Etude-Tableaux Op.39 No.8",
+    "composer": "S. Rachmaninoff",
+    "split": "ext-train",
+    "file": "2024-09-04_19-09-38.csv",
+    "note_count": 1257,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_20-20-07",
+    "title": "Sonata No.2",
+    "composer": "A. Scriabin",
+    "split": "ext-train",
+    "file": "2024-09-04_20-20-07.csv",
+    "note_count": 3436,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_20-59-20",
+    "title": "Sonata No.28 Mvt.4",
+    "composer": "L.V. Beethoven",
+    "split": "ext-train",
+    "file": "2024-09-04_20-59-20.csv",
+    "note_count": 4440,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_21-44-42",
+    "title": "Fur Elise",
+    "composer": "L. V. Beethoven",
+    "split": "ext-train",
+    "file": "2024-09-04_21-44-42.csv",
+    "note_count": 1075,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_22-00-35",
+    "title": "Gymnopedie No.1",
+    "composer": "E. Satie",
+    "split": "ext-train",
+    "file": "2024-09-04_22-00-35.csv",
+    "note_count": 465,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_22-06-40",
+    "title": "Sonatine Op.36",
+    "composer": "M. Clementi",
+    "split": "ext-train",
+    "file": "2024-09-04_22-06-40.csv",
+    "note_count": 678,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  },
+  {
+    "recording_id": "2024-09-04_22-13-22",
+    "title": "Waltz in A, B. 150",
+    "composer": "F. Chopin",
+    "split": "ext-train",
+    "file": "2024-09-04_22-13-22.csv",
+    "note_count": 960,
+    "tempo_map": [
+      {
+        "onset_sec": 0.0,
+        "bpm": 120.0
+      }
+    ]
+  }
+]
