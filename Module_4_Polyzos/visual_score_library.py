@@ -1,3 +1,5 @@
+#AI-generated code (ChatGPT):
+
 """Build visual score fingerprints and rank them without invented timing."""
 
 import argparse

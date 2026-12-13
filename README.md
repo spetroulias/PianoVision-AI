@@ -1,5 +1,5 @@
 ﻿# PianoVision
-
+#The following text is AI generated.
 Identify music being played on a piano using video frames, without using the audio.
 
 ## Team and responsibilities
